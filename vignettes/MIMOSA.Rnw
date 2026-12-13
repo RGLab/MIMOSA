@@ -129,11 +129,13 @@ getW(result)
 
 We can also summarize results from "mcmc" fitted models using the posterior samples to get posterior response rates and credible intervals.
 
-<<posteriorrr>>=
+<<posteriorrr,results='hide'>>=
 set.seed(100)
 result<-MIMOSA(NSUB+CYTNUM~UID+TCELLSUBSET+CYTOKINE+Ntot|ANTIGEN,
                data=E, method="mcmc",burn=1000,iter=5000)
+@
 
+<<posterior_summary>>=
 getPosteriorResponseRate(result,ANTIGEN)
 @
 
